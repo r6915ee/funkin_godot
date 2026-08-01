@@ -274,6 +274,7 @@ pause_game={
 
 [input_devices]
 
+pen_tablet/driver="dummy"
 buffering/agile_event_flushing=true
 
 [rendering]
