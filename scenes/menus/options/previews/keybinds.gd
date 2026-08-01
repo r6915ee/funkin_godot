@@ -13,7 +13,7 @@ func _ready() -> void:
 		return node is AnimatedSprite
 	)
 	for key: Node in keys:
-		key.get_node('key').text = Alphabet.keycode_to_character(binds[key.name])
+		key.get_node('key').text = Alphabet.keycode_to_character(binds[&'input'][key.name][0])
 		key.modulate.a = 0.6
 
 
@@ -43,7 +43,7 @@ func _handle_key(event: InputEventKey) -> void:
 
 	# set config
 	var binds: Dictionary = Config.get_value('gameplay', 'binds').duplicate()
-	binds[key.name] = event.keycode
+	binds[&'input'][key.name][0] = event.keycode
 	Config.set_value('gameplay', 'binds', binds)
 
 	# reset selected

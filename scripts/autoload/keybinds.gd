@@ -11,15 +11,17 @@ func _ready() -> void:
 
 func update_bindings() -> void:
 	binds = Config.get_value('gameplay', 'binds')
-	for key: String in binds.keys():
-		var action: StringName = &'input_%s' % key
-		var action_events: Array[InputEvent] = InputMap.action_get_events(action)
-		# erase last event to prepare our new one
-		InputMap.action_erase_event(action, action_events[action_events.size() - 1])
+	for prefix: StringName in binds.keys():
+		for key: StringName in binds[prefix].keys():
+			var action: StringName = &'%s_%s' % [prefix, key]
+			for input: InputEvent in InputMap.action_get_events(action):
+				if input is InputEventKey:
+					InputMap.action_erase_event(action, input)
 
-		var event: InputEventKey = InputEventKey.new()
-		event.keycode = binds[key]
-		InputMap.action_add_event(action, event)
+			for binding: Key in binds[prefix][key]:
+				var event: InputEventKey = InputEventKey.new()
+				event.keycode = binding
+				InputMap.action_add_event(action, event)
 
 
 func _on_value_changed(section: String, key: String, _value: Variant) -> void:

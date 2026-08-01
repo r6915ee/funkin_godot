@@ -96,10 +96,18 @@ func _setup_default_configuration() -> void:
 			"scroll_speed_method": "chart",
 			"custom_scroll_speed": 1.0,
 			"binds": {
-				"left": KEY_D,
-				"down": KEY_F,
-				"up": KEY_J,
-				"right": KEY_K,
+				"input": {
+					"left": [KEY_D, KEY_LEFT],
+					"down": [KEY_F, KEY_DOWN],
+					"up": [KEY_J, KEY_UP],
+					"right": [KEY_K, KEY_RIGHT],
+				},
+				"ui": {
+					"left": [KEY_A, KEY_LEFT],
+					"down": [KEY_S, KEY_DOWN],
+					"up": [KEY_W, KEY_UP],
+					"right": [KEY_D, KEY_RIGHT],
+				},
 			},
 		},
 		"sound": {
