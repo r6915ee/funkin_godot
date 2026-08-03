@@ -1,5 +1,7 @@
 class_name HealthBar extends Node2D
 
+const DOWNSCROLL_WARP: float = 80.0 / 720.0
+const UPSCROLL_WARP: float = 1.0 - DOWNSCROLL_WARP
 
 @onready var bar: ProgressBar = $bar
 @onready var icons: Node2D = $icons
@@ -96,7 +98,8 @@ func position_icons(health: float) -> void:
 
 
 func _on_hud_downscroll_changed(downscroll: bool) -> void:
-	position.y = 80.0 if downscroll else 720.0 - 80.0
+	position.y = DOWNSCROLL_WARP if downscroll else UPSCROLL_WARP
+	position.y *= get_window().size.y
 
 
 func _on_hud_note_hit(_note: Note) -> void:

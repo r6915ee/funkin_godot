@@ -1,5 +1,6 @@
 extends Control
 
+const DOWNSCROLL_WARP: float = 620.0 / 720.0
 
 var player_field: NoteField
 var opponent_field: NoteField
@@ -35,6 +36,7 @@ var centered_receptors: bool = false:
 @onready var difference_label: Label = rating_container.get_node('difference_label')
 @onready var rating_sprite: Sprite2D = rating_container.get_node('rating')
 @onready var combo_node: Node2D = rating_container.get_node('combo')
+@onready var window_size: Vector2 = get_window().size as Vector2
 var rating_tween: Tween
 
 var hud_skin: HUDSkin:
@@ -64,8 +66,12 @@ func _ready() -> void:
 		player_field = note_fields.get_node(^'player')
 	if note_fields.has_node(^'opponent'):
 		opponent_field = note_fields.get_node(^'opponent')
-	
+
 	rating_container.visible = true
+	rating_container.position = window_size * Vector2(0.5, 328.0 / 720.0)
+	health_bar.position.x = rating_container.position.x
+	song_label.size.x = window_size.x
+	countdown_container.position = window_size * 0.5
 	rating_container.modulate.a = 0.0
 	downscroll = Config.get_value('gameplay', 'scroll_direction') == &'down'
 	centered_receptors = Config.get_value('gameplay', 'centered_receptors')
@@ -86,7 +92,7 @@ func _on_setup() -> void:
 	if is_instance_valid(player_field):
 		player_field.note_hit.connect(_on_note_hit)
 		player_field.note_miss.connect(_on_note_miss)
-	
+
 	setup.emit()
 
 
@@ -116,7 +122,7 @@ func _input(event: InputEvent) -> void:
 		health_bar.visible = not health_bar.visible
 		if not rating_container.visible:
 			rating_container.modulate.a = 0.0
-		
+
 		rating_container.visible = health_bar.visible
 		countdown_container.visible = health_bar.visible
 		song_label.visible = health_bar.visible
@@ -162,7 +168,7 @@ func _on_note_hit(note: Note) -> void:
 	var combo_spacing: float = 90.0
 	if is_instance_valid(hud_skin):
 		combo_spacing = hud_skin.combo_spacing
-	
+
 	combo_node.position.x = (-combo_spacing / 4.0) * (num_count - 1)
 	while combo_node.get_child_count() < num_count:
 		var node: Node = combo_node.get_child(0).duplicate()
@@ -186,7 +192,7 @@ func _on_note_hit(note: Note) -> void:
 func _on_note_miss(note: Note) -> void:
 	if is_instance_valid(rating_tween) and rating_tween.is_running():
 		rating_tween.kill()
-	
+
 	rating_container.modulate.a = 0.0
 	note_miss.emit(note)
 
@@ -198,26 +204,26 @@ func _on_opponent_note_hit(note: Note) -> void:
 func set_downscroll(value: bool) -> void:
 	if is_instance_valid(player_field):
 		player_field.scroll_speed_modifier = -1.0 if value else 1.0
-		player_field.position.y = 720.0 - 100.0 if value else 100.0
+		player_field.position.y = window_size.y * DOWNSCROLL_WARP if value else 100.0
 	if is_instance_valid(opponent_field):
 		opponent_field.scroll_speed_modifier = -1.0 if value else 1.0
-		opponent_field.position.y = 720.0 - 100.0 if value else 100.0
-	
+		opponent_field.position.y = window_size.y * DOWNSCROLL_WARP if value else 100.0
+
 	downscroll_changed.emit(value)
 
 
 func set_centered_receptors(value: bool) -> void:
 	if is_instance_valid(opponent_field):
 		opponent_field.visible = not value
-		opponent_field.position.x = 320.0
+		opponent_field.position.x = window_size.x / 4
 	if is_instance_valid(player_field):
-		player_field.position.x = 640.0 if value else 960.0
+		player_field.position.x = window_size.x / 2 if value else window_size.x * 0.75
 
 
 func spawn_splash(note: Note, skin: NoteSkin, target: Node2D) -> void:
 	if not is_instance_valid(note.splash):
 		return
-	
+
 	var splash: NoteSplash = note.splash.instantiate()
 	splash.note = note
 	if splash.use_skin and is_instance_valid(skin):

@@ -1,5 +1,7 @@
 extends Label
 
+const UPSCROLL_WARP: float = 12.0 / 720.0
+const DOWNSCROLL_WARP: float = 692.0 / 720.0
 
 func _ready() -> void:
 	visible = Config.get_value("interface", "song_label_show")
@@ -7,7 +9,7 @@ func _ready() -> void:
 
 func _on_botplay_changed(botplay: bool) -> void:
 	update_label()
-	
+
 	if botplay:
 		text += ' [BOT]'
 
@@ -20,7 +22,8 @@ func update_label() -> void:
 
 
 func _on_hud_downscroll_changed(downscroll: bool) -> void:
-	position.y = 720.0 - 28.0 if downscroll else 12.0
+	position.y = DOWNSCROLL_WARP if downscroll else UPSCROLL_WARP
+	position.y *= get_window().size.y
 
 
 func _on_hud_setup() -> void:
