@@ -79,15 +79,15 @@ func _input(event: InputEvent) -> void:
 		active = false
 		GlobalAudio.get_player(^"MENU/CANCEL").play()
 		GameCamera2D.reset_persistent_values()
-		
+
 		match Game.mode:
 			Game.PlayMode.FREEPLAY:
-				SceneManager.switch_to(load(MainMenu.freeplay_scene))
+				SceneManager.switch_to(SceneManager.LoadableScene.FREEPLAY)
 			Game.PlayMode.STORY:
-				SceneManager.switch_to(load("uid://dcf86iwg6mn3d"))
+				SceneManager.switch_to(SceneManager.LoadableScene.STORY_MODE)
 			_:
-				SceneManager.switch_to(load("uid://cxk008iuw4n7u"))
-	
+				SceneManager.switch_to(SceneManager.LoadableScene.MAIN_MENU)
+
 	if event.is_action(&"ui_accept"):
 		active = false
 		character.play_anim(&"retry")
@@ -112,5 +112,5 @@ func _on_fade_out_timer_timeout() -> void:
 	var tween: Tween = create_tween()
 	tween.tween_property(character, ^"modulate:a", 0.0, 2.0)
 	tween.tween_callback(func() -> void:
-		SceneManager.switch_to(load("uid://da8mu3oqto3qq"))
+		SceneManager.switch_to(SceneManager.LoadableScene.GAME)
 	)

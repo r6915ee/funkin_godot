@@ -17,7 +17,7 @@ func _input(event: InputEvent) -> void:
 		return
 	if not event.is_pressed():
 		return
-	
+
 	if event.is_action('ui_left') or event.is_action('ui_right'):
 		_change_selection(roundi(Input.get_axis('ui_left', 'ui_right')))
 	if event.is_action('ui_up') or event.is_action('ui_down'):
@@ -25,23 +25,23 @@ func _input(event: InputEvent) -> void:
 	if event.is_action('ui_accept'):
 		active = false
 		GlobalAudio.get_player('MENU/CONFIRM').play()
-		
+
 		match selected:
 			0:
-				OptionsMenu.target_scene = 'scenes/menus/title_screen.tscn'
-				SceneManager.switch_to(load('res://scenes/menus/options_menu.tscn'))
+				OptionsMenu.target_scene = SceneManager.LoadableScene.TITLE_SCREEN
+				SceneManager.switch_to(SceneManager.LoadableScene.OPTIONS)
 			1:
-				SceneManager.switch_to(load('res://scenes/menus/title_screen.tscn'))
+				SceneManager.switch_to(SceneManager.LoadableScene.TITLE_SCREEN)
 	if event.is_action('ui_cancel'):
 		active = false
 		GlobalAudio.get_player('MENU/CANCEL').play()
-		SceneManager.switch_to(load('scenes/menus/title_screen.tscn'))
+		SceneManager.switch_to(SceneManager.LoadableScene.TITLE_SCREEN)
 
 
 func _change_selection(amount: int = 0) -> void:
 	options[selected].modulate.a = 0.5
 	selected = wrapi(selected + amount, 0, options.size())
 	options[selected].modulate.a = 1.0
-	
+
 	if amount != 0:
 		GlobalAudio.get_player('MENU/SCROLL').play()

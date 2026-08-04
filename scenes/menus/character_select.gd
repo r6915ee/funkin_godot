@@ -77,7 +77,7 @@ func _process(delta: float) -> void:
 			icon.scale = icon.scale.lerp(Vector2.ONE * 1.15, GameUtils.lerp_weight(delta, 9.0))
 		else:
 			icon.scale = icon.scale.lerp(Vector2.ONE, GameUtils.lerp_weight(delta, 9.0))
-	
+
 	if "smoothed_offset" in camera_2d:
 		camera_2d.smoothed_offset = Vector2(
 			10.0 * float(selected_x - 1),
@@ -110,7 +110,7 @@ func _input(event: InputEvent) -> void:
 
 			selector.play(&'idle')
 		else:
-			SceneManager.switch_to(load('res://scenes/menus/main_menu.tscn'))
+			SceneManager.switch_to(SceneManager.LoadableScene.MAIN_MENU)
 	if event.is_action(&'ui_accept') and not locked:
 		locked = true
 
@@ -169,31 +169,31 @@ func finish_selection(icon: AnimatedSprite, scene_path: String) -> void:
 
 	icon.playing = true
 	await confirm.finished
-	
+
 	if Config.get_value("interface", "scene_transitions"):
 		camera_2d.set_script(null)
 		camera_2d.limit_enabled = false
-		
+
 		var alpha_tween: Tween = create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
 		alpha_tween.tween_property(fade_rect, ^"color:a", 1.0, 0.5).set_delay(0.7)
-		
+
 		var camera_tween: Tween = create_tween().set_ease(Tween.EASE_IN_OUT)
 		camera_tween.tween_property(camera_2d, ^"offset:y", 30.0, 0.5).set_trans(Tween.TRANS_SINE)
 		camera_tween.tween_property(camera_2d, ^"offset:y", -150.0, 0.7).set_trans(Tween.TRANS_QUAD)
 		await camera_tween.finished
-	
+
 	FreeplayMenu.index = 0
 	FreeplayMenu.difficulty_index = 0
-	
+
 	MainMenu.freeplay_scene = scene_path
-	SceneManager.switch_to(load(MainMenu.freeplay_scene))
+	SceneManager.switch_to(SceneManager.LoadableScene.FREEPLAY)
 
 
 func _load_characters(player_path: String, spectator_path: String, logo: Texture2D) -> void:
 	title.texture = logo
 	if is_instance_valid(title_tween) and title_tween.is_running():
 		title_tween.kill()
-	
+
 	title.offset.y = -60.0
 	title.scale.x = 0.77 * 0.9
 	title.scale.y = 0.77 * 1.1
@@ -202,7 +202,7 @@ func _load_characters(player_path: String, spectator_path: String, logo: Texture
 	title_tween.tween_property(title, ^"offset:y", 0.0, 0.4)
 	title_tween.tween_property(title, ^"scale", Vector2.ONE * 0.77, 0.5)
 	title_tween.tween_property(title.material, ^"shader_parameter/block_size", Vector2.ONE, 0.5)
-	
+
 	spectator.queue_free()
 	player.queue_free()
 

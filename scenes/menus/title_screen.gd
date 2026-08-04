@@ -30,7 +30,7 @@ var last_music_time: float = 0.0
 func _ready() -> void:
 	if not Config.had_user_config:
 		Config.had_user_config = true
-		SceneManager.switch_to(load('res://scenes/menus/first_launch.tscn'), false)
+		SceneManager.switch_to(SceneManager.LoadableScene.FIRST_LAUNCH, false)
 		return
 
 	enter_animation.play(&"loop")
@@ -120,7 +120,7 @@ func _input(event: InputEvent) -> void:
 
 		tween = create_tween()
 		tween.tween_property(flash, 'color:a', 0.0, 1.0)
-		tween.tween_callback(SceneManager.switch_to.bind(load('res://scenes/menus/main_menu.tscn')))
+		tween.tween_callback(SceneManager.switch_to.bind(SceneManager.LoadableScene.MAIN_MENU))
 
 
 func _start_intro() -> void:

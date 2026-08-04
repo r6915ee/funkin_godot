@@ -42,7 +42,7 @@ func _on_beat_hit(_beat: int) -> void:
 func _process(delta: float) -> void:
 	var target_y: float = 86.0 - weeks.get_child(weeks.selected).position.y
 	weeks.position.y = lerpf(weeks.position.y, target_y, minf(delta * 6.0, 1.0))
-	
+
 	var selected_week: StoryWeekNode = weeks.get_child(weeks.selected)
 	week_color.color = week_color.color.lerp(selected_week.background_color, minf(delta * 6.0, 1.0))
 	week_gradient.modulate = week_color.color
@@ -58,7 +58,7 @@ func _input(event: InputEvent) -> void:
 	if event.is_action('ui_cancel'):
 		active = false
 		GlobalAudio.get_player('MENU/CANCEL').play()
-		SceneManager.switch_to(load('res://scenes/menus/main_menu.tscn'))
+		SceneManager.switch_to(SceneManager.LoadableScene.MAIN_MENU)
 	if event.is_action('ui_accept'):
 		active = false
 		_load_active_playlist()
@@ -71,7 +71,7 @@ func _input(event: InputEvent) -> void:
 				props.props[2].play_anim('confirm', true)
 				await props.props[2].animation_finished
 
-			SceneManager.switch_to(load('res://scenes/game/game.tscn'))
+			SceneManager.switch_to(SceneManager.LoadableScene.GAME)
 		else:
 			active = true
 	if event.is_action('ui_up') or event.is_action('ui_down'):
@@ -120,14 +120,14 @@ func change_selection(amount: int = 0) -> void:
 
 	var selected_week: StoryWeekNode = weeks.get_child(weeks.selected)
 	props.update_props(selected_week.props)
-	
+
 	if previous_week.props.left != selected_week.props.left:
 		props.tween_prop_in(1, 280.0, Vector2(-400.0, 200.0))
 	if previous_week.props.center != selected_week.props.center:
 		props.tween_prop_in(2, 640.0, Vector2(640.0, 720.0))
 	if previous_week.props.right != selected_week.props.right:
 		props.tween_prop_in(3, 1000.0, Vector2(1280.0+400.0, 200.0))
-	
+
 	week_name.text = selected_week.display_name
 	difficulties.difficulties = selected_week.difficulties
 	difficulties.change_selection()
@@ -143,10 +143,10 @@ func change_selection(amount: int = 0) -> void:
 			song_names.push_back(path)
 
 	songs_label.text = '\n'.join(song_names)
-	
+
 	if is_instance_valid(week_name_tween) and week_name_tween.is_running():
 		week_name_tween.kill()
-	
+
 	week_name.visible_ratio = 0.0
 	week_name_tween = create_tween()
 	week_name_tween.tween_property(week_name, ^"visible_ratio", 1.0, 0.067 * week_name.text.length())

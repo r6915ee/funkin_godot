@@ -1,12 +1,9 @@
 class_name SceneButton extends MainMenuButton
 
 
-@export_file("*.tscn") var scene_path: String
+@export var scene_name: SceneManager.LoadableScene = SceneManager.LoadableScene.FREEPLAY
 
 
 func accept() -> bool:
-	if not ResourceLoader.exists(scene_path):
-		return super()
-	
-	SceneManager.switch_to(load(scene_path))
+	SceneManager.switch_to(scene_name)
 	return true
