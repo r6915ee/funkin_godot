@@ -23,7 +23,7 @@ func update_label() -> void:
 
 func _on_hud_downscroll_changed(downscroll: bool) -> void:
 	position.y = DOWNSCROLL_WARP if downscroll else UPSCROLL_WARP
-	position.y *= get_window().size.y
+	position.y *= get_viewport_rect().size.y
 
 
 func _on_hud_setup() -> void:

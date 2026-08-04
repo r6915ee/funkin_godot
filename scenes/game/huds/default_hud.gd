@@ -36,7 +36,7 @@ var centered_receptors: bool = false:
 @onready var difference_label: Label = rating_container.get_node('difference_label')
 @onready var rating_sprite: Sprite2D = rating_container.get_node('rating')
 @onready var combo_node: Node2D = rating_container.get_node('combo')
-@onready var window_size: Vector2 = get_window().size as Vector2
+@onready var window_size: Vector2 = get_viewport_rect().size
 var rating_tween: Tween
 
 var hud_skin: HUDSkin:
