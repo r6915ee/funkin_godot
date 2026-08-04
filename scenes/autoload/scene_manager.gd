@@ -38,6 +38,9 @@ const SCENE_MAP: Dictionary[LoadableScene, StringName] = {
 
 func _ready() -> void:
 	transition.material.set_shader_parameter(&"progress", 0.0)
+	var window_size: Vector2 = transition.get_viewport_rect().size
+	transition.size = window_size
+	transition.pivot_offset = window_size / 2
 	visible = false
 
 
