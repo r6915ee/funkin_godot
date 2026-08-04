@@ -5,7 +5,7 @@ static var song: StringName = &"bopeebo"
 static var difficulty: StringName = &"hard"
 static var chart: Chart = null
 static var mode: PlayMode = PlayMode.FREEPLAY
-static var exit_scene: String = ""
+static var exit_scene: StringName = &''
 
 static var instance: Game = null
 static var playlist: Array[GamePlaylistEntry] = []
@@ -118,7 +118,7 @@ func _process(delta: float) -> void:
 		died.emit()
 		Gameover.character_path = player.death_character
 		Gameover.character_position = player.global_position
-		SceneManager.switch_to(load("uid://c05dah5aarqg8"), false)
+		SceneManager.switch_to(SceneManager.LoadableScene.GAME_OVER, false)
 		return
 
 	if is_instance_valid(tracks) and not song_started:
@@ -231,7 +231,7 @@ func finish_song(force: bool = false, sound: bool = true) -> void:
 			printerr("Song at path %s doesn\'t exist!" % json_path)
 			GlobalAudio.get_player("MENU/CANCEL").play()
 			back_to_menus.emit()
-			SceneManager.switch_to(load("uid://b7fwxsepnt38j"))
+			SceneManager.switch_to(SceneManager.LoadableScene.MAIN_MENU)
 			playlist.clear()
 			return
 
@@ -248,16 +248,16 @@ func finish_song(force: bool = false, sound: bool = true) -> void:
 
 	back_to_menus.emit()
 	if not exit_scene.is_empty():
-		SceneManager.switch_to(load(exit_scene))
+		SceneManager.switch_to_packed(load(exit_scene))
 		exit_scene = ""
 		return
 	match mode:
 		PlayMode.STORY:
-			SceneManager.switch_to(load("uid://dcf86iwg6mn3d"))
+			SceneManager.switch_to(SceneManager.LoadableScene.MAIN_MENU)
 		PlayMode.FREEPLAY:
-			SceneManager.switch_to(load(MainMenu.freeplay_scene))
+			SceneManager.switch_to(SceneManager.LoadableScene.FREEPLAY)
 		_:
-			SceneManager.switch_to(load("uid://cxk008iuw4n7u"))
+			SceneManager.switch_to(SceneManager.LoadableScene.MAIN_MENU)
 
 
 func load_chart() -> void:

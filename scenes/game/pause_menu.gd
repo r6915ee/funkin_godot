@@ -65,9 +65,9 @@ func _input(event: InputEvent) -> void:
 					close()
 					get_tree().reload_current_scene()
 				&"options":
-					OptionsMenu.target_scene = "res://scenes/game/game.tscn"
+					OptionsMenu.target_scene = SceneManager.LoadableScene.GAME
 					close()
-					SceneManager.switch_to(load("res://scenes/menus/options_menu.tscn"))
+					SceneManager.switch_to(SceneManager.LoadableScene.OPTIONS)
 				&"quit":
 					close()
 					Game.instance.finish_song(true)
@@ -92,7 +92,7 @@ func close() -> void:
 	active = false
 	visible = false
 	get_tree().current_scene.process_mode = Node.PROCESS_MODE_INHERIT
-	
+
 	if is_instance_valid(Conductor.instance):
 		Engine.time_scale = Conductor.instance.rate
 	if is_instance_valid(Game.instance):

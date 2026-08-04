@@ -10,13 +10,41 @@ var tween: Tween
 
 signal scene_changed
 
+enum LoadableScene {
+	GAME,
+	TITLE_SCREEN,
+	MAIN_MENU,
+	STORY_MODE,
+	FREEPLAY,
+	CHARACTER_SELECT,
+	OPTIONS,
+	CREDITS,
+	FIRST_LAUNCH,
+	GAME_OVER,
+}
+
+const SCENE_MAP: Dictionary[LoadableScene, StringName] = {
+	LoadableScene.GAME: &'res://scenes/game/game.tscn',
+	LoadableScene.TITLE_SCREEN: &'res://scenes/menus/title_screen.tscn',
+	LoadableScene.MAIN_MENU: &'res://scenes/menus/main_menu.tscn',
+	LoadableScene.STORY_MODE: &'res://scenes/menus/story_mode_menu.tscn',
+	LoadableScene.FREEPLAY: &'res://scenes/menus/freeplay_menu.tscn',
+	LoadableScene.CHARACTER_SELECT: &'res://scenes/menus/character_select.tscn',
+	LoadableScene.OPTIONS: &'res://scenes/menus/options_menu.tscn',
+	LoadableScene.CREDITS: &'res://scenes/menus/credits_menu.tscn',
+	LoadableScene.FIRST_LAUNCH: &'res://scenes/menus/first_launch.tscn',
+	LoadableScene.GAME_OVER: &'res://scenes/game/gameover.tscn',
+}
 
 func _ready() -> void:
 	transition.material.set_shader_parameter(&"progress", 0.0)
 	visible = false
 
 
-func switch_to(scene: PackedScene, use_transition: bool = true) -> void:
+func switch_to(scene_name: LoadableScene, use_transition: bool = true) -> void:
+	switch_to_packed(load(SCENE_MAP[scene_name]), use_transition)
+
+func switch_to_packed(scene: PackedScene, use_transition: bool = true) -> void:
 	if not Config.get_value("interface", "scene_transitions"):
 		use_transition = false
 

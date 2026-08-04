@@ -48,7 +48,7 @@ func _ready() -> void:
 	if song_nodes.is_empty():
 		active = false
 		GlobalAudio.get_player("MENU/CANCEL").play()
-		SceneManager.switch_to(load("res://scenes/menus/main_menu.tscn"))
+		SceneManager.switch_to(SceneManager.LoadableScene.MAIN_MENU)
 		printerr("Freeplay has no songs, returning.")
 		return
 
@@ -72,14 +72,14 @@ func _input(event: InputEvent) -> void:
 	if event.is_action("ui_cancel"):
 		active = false
 		GlobalAudio.get_player("MENU/CANCEL").play()
-		SceneManager.switch_to(load("res://scenes/menus/main_menu.tscn"))
+		SceneManager.switch_to(SceneManager.LoadableScene.MAIN_MENU)
 	if event.is_action("ui_accept"):
 		active = false
 		call_deferred("select_song")
 	if event.is_action(&"freeplay_open_characters"):
 		active = false
 		GlobalAudio.get_player("MENU/CANCEL").play()
-		SceneManager.switch_to(load("uid://62vvv8x8t7nm"))
+		SceneManager.switch_to(SceneManager.LoadableScene.CHARACTER_SELECT)
 
 	if event.is_action("ui_up") or event.is_action("ui_down"):
 		change_selection(roundi(Input.get_axis("ui_up", "ui_down")))
@@ -97,7 +97,7 @@ func get_song_name(song: String, diff: String) -> String:
 	var meta: SongMetadata =  load("res://assets/songs/%s/meta.tres" % [song])
 	if not is_instance_valid(meta):
 		return song.to_lower()
-	
+
 	if meta.difficulty_song_overrides.has(diff):
 		return meta.difficulty_song_overrides.get(diff).to_lower()
 
@@ -166,7 +166,7 @@ func select_song() -> void:
 	Game.difficulty = difficulty.to_lower()
 	Game.mode = Game.PlayMode.FREEPLAY
 	Game.playlist.clear()
-	SceneManager.switch_to(load("res://scenes/game/game.tscn"))
+	SceneManager.switch_to(SceneManager.LoadableScene.GAME)
 
 
 func load_song(i: int) -> void:
@@ -181,11 +181,11 @@ func load_song(i: int) -> void:
 	var meta: SongMetadata
 	if meta_exists:
 		meta = load(meta_path)
-	
+
 	if not is_instance_valid(meta):
 		meta = SongMetadata.new()
 		meta.display_name = song_name.to_pascal_case()
-	
+
 	if not is_instance_valid(meta.icon):
 		meta.icon = Icon.new()
 

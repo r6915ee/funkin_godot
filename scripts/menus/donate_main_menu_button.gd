@@ -17,10 +17,10 @@ func press() -> void:
 	timer.stop()
 	background_animations.stop()
 	kickstarter.visible = true
-	
+
 	if is_instance_valid(tween) and tween.is_running():
 		tween.kill()
-	
+
 	tween = create_tween().set_trans(Tween.TRANS_EXPO)\
 			.set_ease(Tween.EASE_OUT).set_parallel()
 	tween.tween_property(donate, 'position:x', -300.0, 0.5)
@@ -40,28 +40,28 @@ func _input(event: InputEvent) -> void:
 		return
 	if event.is_action('ui_cancel'):
 		get_viewport().set_input_as_handled()
-		
+
 		active = false
 		selected = 0
 		change_selection(0)
 		GlobalAudio.get_player('MENU/CANCEL').play()
 		menu.active = true
 		menu._cancel_animation()
-		
+
 		if is_instance_valid(tween) and tween.is_running():
 			tween.kill()
-		
+
 		tween = create_tween().set_trans(Tween.TRANS_EXPO)\
 				.set_ease(Tween.EASE_OUT).set_parallel()
 		tween.tween_property(donate, 'position:x', 0.0, 0.5)
 		tween.tween_property(kickstarter, 'position:x', 0.0, 0.5)
 		tween.tween_property(background, ^'modulate', Color.WHITE, 0.5)
-		tween.tween_callback(func():
+		tween.tween_callback(func() -> void:
 			kickstarter.visible = false).set_delay(0.15)
 		return
 	if event.is_action('ui_accept'):
 		GlobalAudio.get_player('MENU/CONFIRM').play()
-		
+
 		match selected:
 			0:
 				OS.shell_open('https://ninja-muffin24.itch.io/funkin')
@@ -87,6 +87,6 @@ func change_selection(amount: int = 0) -> void:
 			kickstarter.play(&'kickstarter selected')
 			kickstarter.scale = Vector2(0.8, 0.8)
 			donate.play(&'donate idle')
-	
+
 	if amount != 0:
 		GlobalAudio.get_player('MENU/SCROLL').play()
